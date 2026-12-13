@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Reproductor</title>
+<style>html,body{margin:0;height:100%;background:#000;color:#ccc;font:16px system-ui,sans-serif}iframe{display:block;width:100%;height:100%;border:0}p{padding:20px}</style>
+</head>
+<body>
+<script>
+/* Reproductor intermedio: recibe ?v=CODIGO_DEL_VIDEO y lo muestra con el reproductor de YouTube.
+   Solo acepta códigos de 11 caracteres (letras, números, "-" y "_"), así no puede usarse para cargar otra cosa. */
+const v = new URLSearchParams(location.search).get('v') || '';
+if (/^[A-Za-z0-9_-]{11}$/.test(v)) {
+  const f = document.createElement('iframe');
+  f.src = 'https://www.youtube-nocookie.com/embed/' + v + '?rel=0&modestbranding=1&playsinline=1&origin=' + encodeURIComponent(location.origin);
+  f.allow = 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; fullscreen';
+  f.referrerPolicy = 'strict-origin-when-cross-origin';
+  f.allowFullscreen = true;
+  f.title = 'Video';
+  document.body.append(f);
+} else {
+  document.body.innerHTML = '<p>Video no válido.</p>';
+}
+</script>
+</body>
+</html>
